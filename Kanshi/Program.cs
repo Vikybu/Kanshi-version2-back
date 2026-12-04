@@ -1,19 +1,22 @@
+
 using Kanshi.Data;
-using Microsoft.EntityFrameworkCore;
+using Kanshi.Data.Seeders;
 using Kanshi.Repositories;
+using Kanshi.Services;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-using Kanshi.Services;
-
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Database
 builder.Services.AddDbContext<KanshiDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")
     ));
 
+// CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Svelte", policy =>
@@ -25,10 +28,14 @@ builder.Services.AddCors(options =>
     });
 });
 
+// Services
 builder.Services.AddControllers();
 builder.Services.AddScoped<UsersRepository>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<RawMaterialRepository>();
+builder.Services.AddScoped<RawMaterialService>();
 
+// JWT
 var jwtKey = builder.Configuration["Jwt:Key"]!;
 
 builder.Services
@@ -54,45 +61,22 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
-// using (var scope = app.Services.CreateScope())
-// {
-//     var context = scope.ServiceProvider
-//         .GetRequiredService<KanshiDbContext>();
-
-//     await UserSeeder.SeedAsync(context);
-// }
-
+// Middleware
 app.UseCors("Svelte");
-
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-var logger = app.Logger;
 
+// Seeders
 using (var scope = app.Services.CreateScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<KanshiDbContext>();
+    var context = scope.ServiceProvider
+        .GetRequiredService<KanshiDbContext>();
 
-    try
-    {
-        logger.LogInformation("🔌 Test de connexion à PostgreSQL...");
-
-        var connected = await db.Database.CanConnectAsync();
-
-        if (connected)
-        {
-            logger.LogInformation("✅ Connexion à PostgreSQL réussie !");
-        }
-        else
-        {
-            logger.LogError("❌ Impossible de se connecter à PostgreSQL.");
-        }
-    }
-    catch (Exception ex)
-    {
-        logger.LogError(ex, "❌ Erreur de connexion PostgreSQL.");
-    }
+    await FinalProductSeeder.SeedAsync(context);
+    await MachineSeeder.SeedAsync(context);
+    await RawMaterialSeeder.SeedAsync(context);
 }
 
 app.Run();
