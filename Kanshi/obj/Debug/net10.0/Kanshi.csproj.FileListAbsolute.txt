@@ -129,8 +129,6 @@ C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\obj\Debug\net10.0\Ka
 C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\obj\Debug\net10.0\Kanshi.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\obj\Debug\net10.0\Kanshi.MvcApplicationPartsAssemblyInfo.cache
 C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\obj\Debug\net10.0\Kanshi.sourcelink.json
-C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\bin\Debug\net10.0\appsettings.Development.json
-C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\bin\Debug\net10.0\appsettings.json
 C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\bin\Debug\net10.0\Kanshi.staticwebassets.endpoints.json
 C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\bin\Debug\net10.0\Kanshi.exe
 C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\bin\Debug\net10.0\Kanshi.deps.json
@@ -251,3 +249,4 @@ C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\bin\Debug\net10.0\Mi
 C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
 C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\ferry\Desktop\Alternance\Kanshi\kanshi-back\Kanshi\bin\Debug\net10.0\appsettings.json

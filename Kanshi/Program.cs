@@ -76,22 +76,33 @@ using (var scope = app.Services.CreateScope())
 
     try
     {
-        logger.LogInformation("🔌 Test de connexion à PostgreSQL...");
+        logger.LogInformation("Test de connexion à PostgreSQL...");
 
-        var connected = await db.Database.CanConnectAsync();
+        await db.Database.OpenConnectionAsync();
 
-        if (connected)
-        {
-            logger.LogInformation("✅ Connexion à PostgreSQL réussie !");
-        }
-        else
-        {
-            logger.LogError("❌ Impossible de se connecter à PostgreSQL.");
-        }
+        logger.LogInformation("Connexion PostgreSQL réussie !");
+
+        var columns = await db.Database
+            .SqlQueryRaw<string>(
+                """
+                SELECT column_name AS "Value"
+                FROM information_schema.columns
+                WHERE table_schema = 'public'
+                AND table_name = 'Users'
+                """
+            )
+            .ToListAsync();
+
+        logger.LogInformation(
+            "Colonnes de Users : {Columns}",
+            string.Join(", ", columns)
+        );
+
+        await db.Database.CloseConnectionAsync();
     }
     catch (Exception ex)
     {
-        logger.LogError(ex, "❌ Erreur de connexion PostgreSQL.");
+        logger.LogError(ex, "Erreur pendant le test PostgreSQL.");
     }
 }
 
