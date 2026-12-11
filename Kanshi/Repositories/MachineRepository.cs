@@ -18,5 +18,18 @@ namespace Kanshi.Repositories
             return await _context.Machines
                 .FirstOrDefaultAsync(m => m.Id == machineId);
         }
+
+        public async Task<List<MachineListDTO>> GetMachineListAsync()
+        {
+            return await _context.Machines
+                .Select(rm => new MachineListDTO
+                {
+                    Id = rm.Id,
+                    ShortName = rm.ShortName,
+                    LongName = rm.LongName,
+                    Pace = rm.Pace
+                })
+                .ToListAsync();
+        }
     }
 }

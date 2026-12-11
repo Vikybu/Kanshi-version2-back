@@ -4,24 +4,15 @@ namespace Kanshi.Calculators
     {
         public static int Calculate(
             decimal rawMaterialQuantity,
-            decimal rawMaterialPerProduct,
-            int quantityOfProduct)
+            decimal quantityOfProduct)
         {
-            if (rawMaterialPerProduct <= 0)
-                throw new ArgumentException(
-                    "La quantité de matière première par produit doit être supérieure à zéro.");
-
             if (quantityOfProduct <= 0)
                 throw new ArgumentException(
-                    "Le nombre de produits par barquette doit être supérieur à zéro.");
+                    "Le poids par barquette doit être supérieur à zéro.");
 
-            decimal quantityOfProducts =
-                rawMaterialQuantity / rawMaterialPerProduct;
-
-            decimal quantityOfPackages =
-                quantityOfProducts / quantityOfProduct;
-
-            return (int)Math.Floor(quantityOfPackages);
+            return (int)Math.Floor(
+                rawMaterialQuantity / quantityOfProduct
+            );
         }
     }
 }

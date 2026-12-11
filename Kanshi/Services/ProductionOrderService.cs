@@ -1,6 +1,6 @@
+
 using Kanshi.Models;
 using Kanshi.Repositories;
-using Kanshi.Calculators;
 
 namespace Kanshi.Services
 {
@@ -31,38 +31,38 @@ namespace Kanshi.Services
             int finalProductId,
             int rawMaterialId,
             int rawMaterialQuantity,
-            DateTime startTime)
+            int finalProductQuantity,
+            DateTime startTime,
+            DateTime endTime)
         {
-            // 1. Récupérer la machine
+            // 1. Vérifier que la machine existe
             var machine = await _machineRepository.GetByIdAsync(machineId);
 
             if (machine == null)
                 throw new Exception("Machine introuvable.");
 
-            // 2. Récupérer le produit fini
+            // 2. Vérifier que le produit fini existe
             var product = await _finalProductRepository.GetByIdAsync(finalProductId);
 
             if (product == null)
                 throw new Exception("Produit fini introuvable.");
 
-            // 3. Récupérer la matière première
+            // 3. Vérifier que la matière première existe
             var rawMaterial = await _rawMaterialRepository.GetByIdAsync(rawMaterialId);
 
             if (rawMaterial == null)
                 throw new Exception("Matière première introuvable.");
 
-            // 4. Calculer le nombre théorique de barquettes
-            int theoreticalFinalProductQuantity =
-                FinalProductQuantityCalculator.Calculate(
-                    rawMaterialQuantity,
-                    rawMaterial.TheoreticalInductrialPace,
-                    product.QuantityofProduct);
+            // 4. Vérifier les quantités
+            if (rawMaterialQuantity <= 0)
+                throw new Exception("La quantité de matière première doit être supérieure à zéro.");
 
-            // 5. Calculer l'heure théorique de fin
-            DateTime endTime = EndTimeCalculator.Calculate(
-                startTime,
-                rawMaterialQuantity,
-                machine.Pace);
+            if (finalProductQuantity <= 0)
+                throw new Exception("La quantité de produits finis doit être supérieure à zéro.");
+
+            // 5. Vérifier les dates
+            if (endTime <= startTime)
+                throw new Exception("La date de fin doit être postérieure à la date de début.");
 
             // 6. Créer l'ordre de fabrication
             var order = new ProductionOrder
@@ -76,7 +76,7 @@ namespace Kanshi.Services
                 RawMaterialId = rawMaterialId,
 
                 RawMaterialQuantity = rawMaterialQuantity,
-                TheoreticalFinalProductQuantity = theoreticalFinalProductQuantity,
+                TheoreticalFinalProductQuantity = finalProductQuantity,
 
                 StartTime = startTime,
                 EndTime = endTime,

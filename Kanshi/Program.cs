@@ -34,9 +34,24 @@ builder.Services.AddScoped<UsersRepository>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<RawMaterialRepository>();
 builder.Services.AddScoped<RawMaterialService>();
+builder.Services.AddScoped<FinalProductService>();
+builder.Services.AddScoped<FinalProductRepository>();
+builder.Services.AddScoped<MachineService>();
+builder.Services.AddScoped<MachineRepository>();
+builder.Services.AddScoped<ProductionOrderService>();
+builder.Services.AddScoped<ProductionOrderRepository>();
 
 // JWT
-var jwtKey = builder.Configuration["Jwt:Key"]!;
+var jwtKey = builder.Configuration["Jwt:Key"];
+
+if (string.IsNullOrWhiteSpace(jwtKey))
+{
+    throw new InvalidOperationException(
+        "La clé JWT est introuvable dans la configuration."
+    );
+}
+
+Console.WriteLine("Clé JWT chargée correctement.");
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -67,16 +82,5 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-
-// Seeders
-using (var scope = app.Services.CreateScope())
-{
-    var context = scope.ServiceProvider
-        .GetRequiredService<KanshiDbContext>();
-
-    await FinalProductSeeder.SeedAsync(context);
-    await MachineSeeder.SeedAsync(context);
-    await RawMaterialSeeder.SeedAsync(context);
-}
 
 app.Run();

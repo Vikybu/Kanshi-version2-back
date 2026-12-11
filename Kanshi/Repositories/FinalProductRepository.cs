@@ -16,4 +16,17 @@ public class FinalProductRepository
         return await _context.FinalProducts
             .FirstOrDefaultAsync(f => f.Id == finalProductId);
     }
+
+    public async Task<List<FinalProductListDTO>> GetFinalProductListAsync()
+        {
+            return await _context.FinalProducts
+                .Select(rm => new FinalProductListDTO
+                {
+                    Id = rm.Id,
+                    Name = rm.Name,
+                    Type = rm.Type,
+                    QuantityOfProduct = rm.QuantityOfProduct
+                })
+                .ToListAsync();
+        }
 }

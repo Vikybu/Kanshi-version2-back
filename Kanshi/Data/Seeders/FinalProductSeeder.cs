@@ -17,7 +17,7 @@ namespace Kanshi.Data.Seeders
                 {
                     Name = "Barquette carottes râpées 250g",
                     Type = "Légumes",
-                    QuantityofProduct = 250,
+                    QuantityOfProduct = 250,
                     MeasurementUnit = "barq/min",
                     Reference = "PF01",
                     TheoreticalIndustrialPace = 12,
@@ -29,7 +29,7 @@ namespace Kanshi.Data.Seeders
                 {
                     Name = "Barquette choux rouge 200g",
                     Type = "Légumes",
-                    QuantityofProduct = 200,
+                    QuantityOfProduct = 200,
                     MeasurementUnit = "barq/min",
                     Reference = "PF02",
                     TheoreticalIndustrialPace = 12,
