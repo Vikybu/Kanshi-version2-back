@@ -23,22 +23,36 @@ namespace Kanshi.Services
             _passwordHasher = new PasswordHasher<Users>();
         }
 
-        public async Task<AuthResponse?> LoginAsync(string registrationNumber, string password)
+        public async Task<AuthResponse?> LoginAsync(
+            string registrationNumber,
+            string password)
         {
-            //Recherche de l'utilisateur
-            var user = await _usersRepository.GetByRegistrationNumberAsync(registrationNumber);
+            var user = await _usersRepository
+                .GetByRegistrationNumberAsync(registrationNumber);
+
             if (user == null)
+            {
+                Console.WriteLine("Utilisateur introuvable");
                 return null;
+            }
 
-            //Vérifier s'il est bien actif
             if (!user.IsActive)
+            {
+                Console.WriteLine("Utilisateur inactif");
                 return null;
+            }
 
-            //Vérification du mot de passe
-            var result = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, password);
+            var result = _passwordHasher.VerifyHashedPassword(
+                user,
+                user.PasswordHash,
+                password
+            );
 
             if (result == PasswordVerificationResult.Failed)
+            {
+                Console.WriteLine("Mot de passe incorrect");
                 return null;
+            }
 
             //Création claims de JWT
             var claims = new[]

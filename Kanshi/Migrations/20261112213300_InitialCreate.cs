@@ -37,7 +37,7 @@ namespace Kanshi.Migrations
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     Name = table.Column<string>(type: "text", nullable: false),
                     Type = table.Column<string>(type: "text", nullable: false),
-                    QuantityofProduct = table.Column<int>(type: "integer", nullable: false),
+                    QuantityOfProduct = table.Column<int>(type: "integer", nullable: false),
                     MeasurementUnit = table.Column<string>(type: "text", nullable: false),
                     Reference = table.Column<string>(type: "text", nullable: false),
                     IsActive = table.Column<bool>(type: "boolean", nullable: false),
